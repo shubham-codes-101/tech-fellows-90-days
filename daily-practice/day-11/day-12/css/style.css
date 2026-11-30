@@ -1,0 +1,335 @@
+/* DAY 12: CSS TYPOGRAPHY */
+
+/* Shared page styles */
+:root {
+    --font-heading: "Lora", Georgia, "Times New Roman", serif;
+    --font-body: "Poppins", Arial, Helvetica, sans-serif;
+    --color-primary: #263b63;
+    --color-text: #303846;
+    --color-background: #f3f5f9;
+    --color-accent: #e7a33e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6; /* Task 4: unitless 1.6 gives readable line spacing. */
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading); /* Task 2: heading font variable applied to h1-h3. */
+    color: var(--color-primary);
+    line-height: 1.25;
+}
+
+.page-header, main, footer {
+    width: min(100%, 900px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-header {
+    padding: 28px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border-top: 5px solid var(--color-accent);
+    border-radius: 14px;
+}
+
+.page-header h1 {
+    margin: 4px 0;
+    font-size: 2.5rem;
+}
+
+.eyebrow, .note {
+    color: #687386;
+    font-size: 0.875rem;
+}
+
+section {
+    padding: 24px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(30, 45, 70, 0.06);
+}
+
+section > h2 {
+    margin-top: 0;
+}
+
+/* Task 1: Three font stacks, each with at least three fonts
+   and a different generic family at the end. */
+.font-sans {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+.font-serif {
+    font-family: Georgia, "Times New Roman", Cambria, serif;
+}
+
+.font-mono {
+    font-family: "Courier New", Courier, Monaco, monospace;
+}
+
+/* Task 2: Google Fonts are imported in index.html.
+   These variables include fallback font families. */
+.google-heading {
+    font-family: var(--font-heading);
+}
+
+.google-body {
+    font-family: var(--font-body);
+}
+
+/* Task 3: Parent font size is 20px.
+   1.5em = 1.5 x 20px = 30px.
+   1.5rem = 1.5 x 16px root size = 24px.
+   Nested 1.5em = 1.5 x 30px = 45px. */
+.unit-parent {
+    font-size: 20px;
+    padding: 14px;
+    background: #eef3ff;
+    border-left: 4px solid #5274b8;
+}
+
+.unit-em {
+    font-size: 1.5em;
+}
+
+.unit-rem {
+    font-size: 1.5rem;
+}
+
+.nested-em {
+    font-size: 1.5em;
+    padding: 8px;
+    background: #dfe9ff;
+}
+
+.nested-em p {
+    margin-bottom: 0;
+}
+
+/* Task 4: Required rem type scale. */
+.scale-h1 {
+    font-size: 2.5rem;
+}
+
+.scale-h2 {
+    font-size: 2rem;
+}
+
+.scale-h3 {
+    font-size: 1.5rem;
+}
+
+.scale-h4 {
+    font-size: 1.25rem;
+}
+
+.long-text {
+    max-width: 65ch;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Task 4 experiment: 1.6px is deliberately too small.
+   The line boxes become cramped and text is hard to read. */
+.line-height-demo {
+    max-width: 65ch;
+    padding: 14px;
+    background: #fff1ef;
+    border: 1px solid #e5b1aa;
+    border-radius: 8px;
+}
+
+.tight-text {
+    line-height: 1.6px;
+}
+
+/* Task 5: Text properties card. */
+.type-card {
+    max-width: 600px;
+    padding: 22px;
+    margin: 0 auto;
+    background: #fbfcff;
+    border: 1px solid #d9e0eb;
+    border-radius: 12px;
+}
+
+.card-title {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 3px rgba(38, 59, 99, 0.25);
+}
+
+.card-subtitle {
+    font-style: italic;
+    text-align: center;
+}
+
+.indented {
+    text-indent: 2rem;
+}
+
+.weight-300 {
+    font-weight: 300;
+}
+
+.weight-400 {
+    font-weight: 400;
+}
+
+.weight-600 {
+    font-weight: 600;
+}
+
+.weight-700 {
+    font-weight: 700;
+}
+
+/* Task 6: Incorrect order demonstration, intentionally commented out.
+   If :hover is placed before :visited, a hovered visited link may use
+   the later :visited declaration because both selectors have equal specificity.
+
+.link-list a:hover {
+    color: #d35400;
+}
+
+.link-list a:visited {
+    color: #7651a8;
+}
+*/
+
+/* Task 6: Correct LVHFA order.
+   Link-state pseudo-classes have equal specificity, so source order matters. */
+.link-list a:link {
+    color: #1459a6;
+}
+
+.link-list a:visited {
+    color: #7651a8;
+}
+
+.link-list a:hover {
+    color: #d35400;
+}
+
+.link-list a:focus {
+    outline: 3px solid #e7a33e;
+    outline-offset: 3px;
+}
+
+.link-list a:active {
+    color: #b42318;
+}
+
+.link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+/* Task 7: Form controls may not inherit the body font by default.
+   font: inherit copies the parent's font settings. */
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8792a2;
+    font-style: italic;
+}
+
+.sample-form {
+    display: grid;
+    gap: 10px;
+    max-width: 520px;
+}
+
+.sample-form input,
+.sample-form textarea,
+.sample-form select,
+.sample-form button {
+    padding: 10px 12px;
+    border: 1px solid #cbd3df;
+    border-radius: 8px;
+}
+
+.sample-form button {
+    width: fit-content;
+    padding: 10px 24px;
+    border: 0;
+    background: var(--color-primary);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* Task 8: Seven mistakes in the original CSS have been fixed:
+   1. font-family: Poppins sans-serif; -> "Poppins", sans-serif;
+      A comma is needed to separate font families.
+   2. font-size: 16; -> font-size: 16px;
+      A non-zero font-size needs a length unit.
+   3. line-height: 1.6px; -> line-height: 1.6;
+      A unitless multiplier is appropriate for readable line spacing.
+   4. font-weight: 800px; -> font-weight: 800;
+      font-weight accepts a number or keyword, not px.
+   5. text-transform: capital; -> text-transform: capitalize;
+      capitalize is the valid CSS value.
+   6. font-size: 1.2 rem; -> font-size: 1.2rem;
+      The number and unit must not be separated by whitespace.
+   7. letter-spacing: 2; -> letter-spacing: 2px;
+      A non-zero letter-spacing length needs a unit. */
+
+.debug-box {
+    padding: 16px;
+    background: #eef3ff;
+    border-radius: 10px;
+}
+
+.debug-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.highlight {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    background-color: #fff3b0;
+    color: darkblue;
+}
+
+footer {
+    padding: 18px 0;
+    text-align: center;
+    color: #687386;
+}
+
+/* Small-screen spacing */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    section, .page-header {
+        padding: 16px;
+    }
+}
