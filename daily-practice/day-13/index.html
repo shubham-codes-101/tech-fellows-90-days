@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 13 | CSS Box Model and Spacing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Day 13: CSS Box Model and Spacing</h1>
+    <p>Experiments with dimensions, padding, borders, margins and layout.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Task 1 &amp; 2: Box anatomy and box-sizing</h2>
+      <p>The first box uses the default content-box model. The second uses border-box.</p>
+      <div class="box">Default content-box</div>
+      <div class="box border-box">With border-box</div>
+    </section>
+
+    <section>
+      <h2>Task 3: Padding shorthand</h2>
+      <div class="padding-examples">
+        <div class="padding-box padding-one">padding: 10px</div>
+        <div class="padding-box padding-two">padding: 10px 30px</div>
+        <div class="padding-box padding-three">padding: 10px 30px 20px</div>
+        <div class="padding-box padding-four">padding: 5px 10px 15px 20px</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Task 4: Centering with max-width</h2>
+      <div class="responsive-container">
+        <strong>Responsive container</strong>
+        <p>max-width: 600px; margin: 0 auto. It shrinks to fit a narrow screen.</p>
+      </div>
+      <div class="fixed-container">
+        <strong>Fixed-width container</strong>
+        <p>width: 600px. On a narrow screen, it can cause horizontal overflow.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Task 5: Margin collapsing</h2>
+      <p class="collapse-first">First paragraph: margin-bottom is 40px.</p>
+      <p class="collapse-second">Second paragraph: margin-top is 20px.</p>
+      <p class="note">The visible gap is 40px, not 60px, because adjacent vertical margins collapse and the larger margin wins.</p>
+    </section>
+
+    <section>
+      <h2>Task 6: Inline vs block</h2>
+      <p>These spans are inline, so width, height and vertical margins do not work as expected:</p>
+      <div class="inline-demo">
+        <span class="inline-span">Span one</span>
+        <span class="inline-span">Span two</span>
+        <span class="inline-span">Span three</span>
+      </div>
+      <p>These spans use inline-block, so width, height and vertical margins apply:</p>
+      <div class="inline-demo">
+        <span class="inline-block-span">Span one</span>
+        <span class="inline-block-span">Span two</span>
+        <span class="inline-block-span">Span three</span>
+      </div>
+      <a class="button-link" href="#form-section">Link styled like a button</a>
+    </section>
+
+    <section>
+      <h2>Task 7: Borders, radius and shadow</h2>
+      <article class="card">
+        <h3>CSS Box Model Card</h3>
+        <p>A card with a border, rounded corners, shadow and a thicker bottom border.</p>
+      </article>
+      <div class="circle" aria-label="A 100 by 100 pixel circle"></div>
+    </section>
+
+    <section id="form-section">
+      <h2>Task 8: Form spacing</h2>
+      <p>The first example intentionally uses content-box and may overflow its parent. The second is fixed with border-box.</p>
+      <div class="form-demo without-border-box">
+        <h3>Before: content-box</h3>
+        <form>
+          <div class="field">
+            <label for="old-name">Name</label>
+            <input id="old-name" type="text" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="old-email">Email</label>
+            <input id="old-email" type="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="old-message">Message</label>
+            <input id="old-message" type="text" placeholder="Your message">
+          </div>
+        </form>
+      </div>
+      <div class="form-demo with-border-box">
+        <h3>After: border-box</h3>
+        <form>
+          <div class="field">
+            <label for="new-name">Name</label>
+            <input id="new-name" type="text" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="new-email">Email</label>
+            <input id="new-email" type="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="new-message">Message</label>
+            <input id="new-message" type="text" placeholder="Your message">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>Task 9: Debug challenge</h2>
+      <div class="debug-card">
+        <h3>Fixed debug card</h3>
+        <p>The invalid CSS declarations from the challenge have been corrected. See the comments in style.css.</p>
+      </div>
+    </section>
+  </main>
+  <footer><p>Day 13 practice project | HTML5 and CSS3</p></footer>
+</body>
+</html>

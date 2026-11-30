@@ -1,0 +1,274 @@
+/* Day 13: The CSS Box Model and Spacing */
+
+/* Global reset: Task 2. Every element includes padding and border in its declared width/height. */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Task 8: reusable spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #f4f6fa;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.page-header {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: white;
+  background: #172554;
+}
+
+.page-header h1 {
+  margin: 0 0 0.5rem;
+}
+
+.page-header p {
+  margin: 0;
+}
+
+.container {
+  width: min(100% - 2rem, 900px);
+  margin: 2rem auto;
+}
+
+section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #1d3b75;
+}
+
+/* Task 1: width 200px + 40px padding + 10px border = 250px visible width.
+   Content: 200x100px. Padding box: 240x140px. Border box: 250x150px.
+   Margin adds 30px on each side, so total outer space: 310x210px. */
+.box {
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 5px solid navy;
+  margin: 30px;
+  background: #dbeafe;
+}
+
+/* Task 2: With border-box, the declared 200x100px includes padding and border.
+   Visible outer size is 200x100px; content area becomes 150x50px.
+   Compared with default content-box, visible width is 50px smaller (250px vs 200px). */
+.box.border-box {
+  box-sizing: border-box;
+  background: #dcfce7;
+}
+
+/* Task 3: Padding shorthand values are documented beside each example. */
+.padding-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.padding-box {
+  border: 2px solid #315b9a;
+  background: #eaf1ff;
+}
+
+/* 10px = top 10, right 10, bottom 10, left 10 */
+.padding-one { padding: 10px; }
+
+/* 10px 30px = top 10, right 30, bottom 10, left 30 */
+.padding-two { padding: 10px 30px; }
+
+/* 10px 30px 20px = top 10, right 30, bottom 20, left 30 */
+.padding-three { padding: 10px 30px 20px; }
+
+/* 5px 10px 15px 20px = top 5, right 10, bottom 15, left 20 */
+.padding-four { padding: 5px 10px 15px 20px; }
+
+/* Task 4: max-width keeps the container responsive on narrow screens. */
+.responsive-container {
+  max-width: 600px;
+  margin: 0 auto 1rem;
+  padding: 1rem;
+  border: 1px solid #2563eb;
+  background: #eff6ff;
+}
+
+/* Fixed width stays 600px and may cause horizontal scrolling on small screens. */
+.fixed-container {
+  width: 600px;
+  max-width: none;
+  padding: 1rem;
+  border: 1px dashed #dc2626;
+  background: #fff1f2;
+}
+
+/* Task 5: adjacent vertical margins collapse.
+   Expected if added: 40px + 20px = 60px. Actual gap: 40px.
+   The larger adjacent vertical margin wins, rather than the margins adding together. */
+.collapse-first {
+  margin: 0 0 40px;
+  padding: 0.5rem;
+  background: #fef3c7;
+}
+
+.collapse-second {
+  margin: 20px 0 0;
+  padding: 0.5rem;
+  background: #ffedd5;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Task 6: inline elements ignore set width, height and vertical margins. */
+.inline-demo {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.inline-span {
+  display: inline;
+  width: 150px;
+  height: 50px;
+  margin-top: 20px;
+  padding: 0.5rem;
+  background: #fde68a;
+  border: 1px solid #b45309;
+}
+
+/* inline-block allows width, height and vertical margins to take effect. */
+.inline-block-span {
+  display: inline-block;
+  width: 150px;
+  height: 50px;
+  margin-top: 20px;
+  padding: 0.5rem;
+  background: #d1fae5;
+  border: 1px solid #047857;
+}
+
+.button-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  color: white;
+  text-decoration: none;
+  background: #1d4ed8;
+  border-radius: 6px;
+}
+
+/* Task 7: card border, rounded corners, shadow and thicker colored bottom border. */
+.card {
+  padding: 1.25rem;
+  border: 2px solid #64748b;
+  border-bottom: 4px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.circle {
+  width: 100px;
+  height: 100px;
+  margin-top: 1rem;
+  background: #60a5fa;
+  border-radius: 50%;
+}
+
+/* Task 8: the first demo intentionally opts out of the global reset.
+   Its 100%-wide content plus horizontal padding/border can overflow its parent. */
+.without-border-box,
+.without-border-box *,
+.without-border-box *::before,
+.without-border-box *::after {
+  box-sizing: content-box;
+}
+
+.form-demo {
+  width: 100%;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.without-border-box input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #64748b;
+}
+
+.with-border-box,
+.with-border-box *,
+.with-border-box *::before,
+.with-border-box *::after {
+  box-sizing: border-box;
+}
+
+.with-border-box input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #64748b;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+/* Task 9: Debug challenge fixes.
+   Mistake 1: width: 300 had no unit. Fixed to 300px.
+   Mistake 2: padding had five values. Padding accepts one to four values; fixed to four.
+   Mistake 3: margin: 0 center is invalid. Centering uses margin: 0 auto.
+   Mistake 4: border had invalid extra/misordered values. Fixed to 2px solid red.
+   Mistake 5: border-radius: 10 had no unit. Fixed to 10px.
+   Mistake 6: box-sizing: border is invalid. Correct value is border-box. */
+.debug-card {
+  width: 300px;
+  max-width: 100%;
+  padding: 10px 20px 30px 40px;
+  margin: 0 auto;
+  border: 2px solid red;
+  border-radius: 10px;
+  box-sizing: border-box;
+  background: #fff7ed;
+}
+
+.debug-card h3 {
+  margin-top: 0;
+}
+
+footer {
+  padding: 1rem;
+  text-align: center;
+  color: #475569;
+}
