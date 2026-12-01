@@ -1,0 +1,11 @@
+Lighthouse Accessibility Audit
+
+Initial Accessibility Score: 100/100
+Final Accessibility Score: 100/100
+
+Device: Mobile
+Mode: Navigation
+
+Result: Passed
+
+The registration form achieved a perfect accessibility score.
