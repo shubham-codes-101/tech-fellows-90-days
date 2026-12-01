@@ -1,0 +1,17 @@
+Keyboard Accessibility Test
+
+Test 1: Tab Key
+Result: Passed. I used the Tab key to move between form fields.
+
+Test 2: Shift + Tab
+Result: Passed. I used Shift + Tab to move backward between form fields.
+
+Test 3: Visible Focus
+Result: Passed. Focus indicators were visible while navigating with the keyboard.
+
+Test 4: Form Controls
+Result: Passed. I could navigate through input fields, radio buttons, checkboxes and the submit button.
+
+Overall Result: Passed
+
+The registration form supports keyboard navigation.
