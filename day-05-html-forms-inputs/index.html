@@ -27,10 +27,6 @@
             padding: 30px 15px;
         }
 
-        header h1 {
-            margin-bottom: 8px;
-        }
-
         main {
             max-width: 750px;
             margin: 35px auto;
@@ -53,6 +49,10 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
+        .form-instructions {
+            margin-bottom: 20px;
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
@@ -73,11 +73,13 @@
             font-size: 15px;
         }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: 2px solid #93c5fd;
-            border-color: #2563eb;
+        /* Task 4: Visible keyboard focus */
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: 3px;
         }
 
         fieldset {
@@ -85,6 +87,7 @@
             border-radius: 8px;
             padding: 18px;
             margin-bottom: 20px;
+            min-width: 0;
         }
 
         legend {
@@ -111,6 +114,12 @@
             font-weight: normal;
         }
 
+        .hint {
+            font-size: 13px;
+            color: #475569;
+            margin-top: 5px;
+        }
+
         .submit-btn {
             width: 100%;
             padding: 14px;
@@ -123,8 +132,11 @@
             cursor: pointer;
         }
 
-        .submit-btn:hover {
-            background-color: #1d4ed8;
+        .submit-btn:disabled {
+            background-color: #94a3b8;
+            color: #e2e8f0;
+            cursor: not-allowed;
+            opacity: 0.8;
         }
 
         footer {
@@ -164,52 +176,111 @@
         <div class="form-card">
 
             <form action="#" method="get">
+
                 <p class="form-instructions">
-    Fields marked with * are required.
-</p>
-                <p class="form-instructions">
-    Fields marked with * are required.
-</p>
-
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input
-                        type="text"
-                        id="fullName"
-                        name="fullName"
-                        placeholder="Example: Rahul Sharma"
-                        minlength="2"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="student@example.com"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="age">Age *</label>
-                    <input type="number" id="age" name="age" min="16" max="60" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="course">Select Course *</label>
-                    <select id="course" name="course" required>
-                        <option value="">Choose your course</option>
-                        <option value="bca">BCA</option>
-                        <option value="bba">BBA</option>
-                        <option value="bcom">B.Com</option>
-                        <option value="mba">MBA</option>
-                    </select>
-                </div>
+                    Fields marked with * are required.
+                </p>
 
                 <fieldset>
-                   <legend>Study Mode *</legend>
+                    <legend>Personal Details</legend>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Example: Rahul Sharma"
+                            minlength="2"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="student@example.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            pattern="[0-9]{10}"
+                            autocomplete="tel"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            aria-describedby="passwordHint"
+                            required>
+
+                        <p class="hint" id="passwordHint">
+                            Password must contain at least 8 characters.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="16"
+                            max="60"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">Personal Website</label>
+                        <input
+                            type="url"
+                            id="website"
+                            name="website"
+                            placeholder="https://example.com">
+                    </div>
+
+                </fieldset>
+
+                <fieldset>
+                    <legend>Course Details</legend>
+
+                    <div class="form-group">
+                        <label for="course">Select Course *</label>
+                        <select id="course" name="course" required>
+                            <option value="">Choose your course</option>
+                            <option value="bca">BCA</option>
+                            <option value="bba">BBA</option>
+                            <option value="bcom">B.Com</option>
+                            <option value="mba">MBA</option>
+                        </select>
+                    </div>
+
+                    <p><strong>Study Mode *</strong></p>
 
                     <div class="radio-option">
                         <input
@@ -238,30 +309,30 @@
                             value="hybrid">
                         <label for="hybrid">Hybrid Classes</label>
                     </div>
+
+                    <div class="form-group">
+                        <label for="goals">Learning Goals</label>
+                        <textarea
+                            id="goals"
+                            name="learningGoals"
+                            rows="5"
+                            placeholder="Write what you want to learn..."></textarea>
+                    </div>
+
+                    <div class="checkbox-option">
+                        <input
+                            type="checkbox"
+                            id="practiceConfirm"
+                            name="practiceConfirm"
+                            required>
+                        <label for="practiceConfirm">
+                            I confirm that I am using fictional practice data. *
+                        </label>
+                    </div>
+
                 </fieldset>
 
-                <div class="form-group">
-                    <label for="goals">Learning Goals</label>
-                    <textarea
-                        id="goals"
-                        name="learningGoals"
-                        rows="5"
-                        placeholder="Write what you want to learn..."
-                    ></textarea>
-                </div>
-
-                <div class="checkbox-option">
-                    <input
-                        type="checkbox"
-                        id="practiceConfirm"
-                        name="practiceConfirm"
-                        required>
-                    <label for="practiceConfirm">
-                        I confirm that I am using fictional practice data. *
-                    </label>
-                </div>
-
-                <button type="submit" class="submit-btn">
+                <button type="submit" class="submit-btn" disabled>
                     Submit Practice Form
                 </button>
 
