@@ -39,3 +39,12 @@ A student registration demo form created for practicing HTML forms and accessibi
 - This is a practice form.
 - Registration information is not saved.
 - Submit button is disabled for demonstration.
+
+
+## Screenshots
+
+Screenshots of the registration form and accessibility testing.
+
+## Accessibility Paragraph
+
+My registration form is designed to be easy to use and accessible. Every form field has a visible label connected to its matching input. I used different input types such as email, password, date, number and URL to make the form more useful. Fieldsets and legends organize related form controls. Users can navigate through the form using the keyboard. Focus indicators help users identify the currently selected field. I also added password instructions using aria-describedby. Required fields are clearly marked with an asterisk. I tested the form using Lighthouse and received an accessibility score of 100/100. The W3C Validator also reported zero errors and warnings. These improvements make the form easier to understand and use.
