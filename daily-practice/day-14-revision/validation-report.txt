@@ -1,0 +1,12 @@
+W3C HTML Validator Report
+
+Validator: https://validator.w3.org/
+
+Result: Document checking completed.
+
+Errors: 0
+Warnings: 0
+
+Parser: HTML Parser
+
+Status: Passed
