@@ -1,0 +1,461 @@
+/* Day 15: Display, Position and z-index */
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Task 8: enables smooth scrolling for anchor links. */
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background: #f3f6fb;
+}
+
+.site-header {
+    position: sticky; /* Task 6: sticky header stays at the top while scrolling. */
+    top: 0;
+    z-index: 100;
+    padding: 12px 20px;
+    color: white;
+    background: #173b70;
+}
+
+.site-header h1 {
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+}
+
+.site-header nav,
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.site-header a {
+    color: white;
+    padding: 5px 8px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.site-header a:hover,
+.section-nav a:hover {
+    background: #315d96;
+}
+
+main {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 18px 80px;
+}
+
+.section {
+    margin: 24px 0;
+    padding: 24px;
+    background: white;
+    border: 1px solid #d8e0ea;
+    border-radius: 12px;
+}
+
+.section h2 {
+    margin-top: 0;
+    color: #173b70;
+}
+
+.note {
+    padding: 10px 12px;
+    background: #eef5ff;
+    border-left: 4px solid #3976c5;
+    border-radius: 5px;
+}
+
+/* Task 1: three boxes in a row using inline-block. */
+.box-row {
+    margin: 12px 0;
+    white-space: nowrap;
+}
+
+.demo-box {
+    display: inline-block; /* Task 1: places boxes on the same row. */
+    width: 120px;
+    min-height: 54px;
+    margin-right: 8px;
+    border: 0;
+    border-radius: 7px;
+    color: white;
+    background: #3976c5;
+    cursor: pointer;
+}
+
+/* Task 1 answer: display:none removes the element and its layout space; it cannot be clicked. */
+.hidden-display {
+    display: none;
+}
+
+/* Task 1 answer: visibility:hidden hides the element but preserves its layout space; it cannot be clicked. */
+.hidden-visibility {
+    visibility: hidden;
+}
+
+/* Task 1 answer: opacity:0 makes the element transparent but preserves its space; it can still be clicked. */
+.hidden-opacity {
+    opacity: 0;
+}
+
+/* Task 2: normal-flow neighbors demonstrate relative positioning. */
+.position-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 100px;
+    margin: 12px 0;
+    padding: 10px;
+    background: #f4f7fb;
+}
+
+.small-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 125px;
+    height: 65px;
+    border-radius: 7px;
+    color: white;
+    background: #64748b;
+}
+
+/* Task 2 answer: relative offsets move the box visually; its original space remains, so neighbors do not move. */
+.relative-box {
+    position: relative;
+    top: 20px;
+    left: 30px;
+    background: #2563eb;
+}
+
+/* Task 2 answer: static is the default; top and left are ignored on static elements. */
+.static-box {
+    position: static;
+    top: 20px;
+    left: 30px;
+    background: #15803d;
+}
+
+/* Task 3: absolute badge. */
+.badge-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+    padding: 20px 10px 30px;
+}
+
+.card {
+    width: min(100%, 330px);
+    min-height: 150px;
+    padding: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+/* Task 3 answer: position:relative makes this card the containing block for its absolute badge. */
+.card-relative {
+    position: relative;
+}
+
+/* Task 3 answer: this card stays static, so its badge is not positioned relative to the card. */
+.card-no-relative {
+    position: static;
+}
+
+.badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: white;
+    background: #dc2626;
+    font-weight: bold;
+}
+
+.badge-without-parent {
+    top: 10px;
+    right: 10px;
+}
+
+/* Task 4: centered text and full-cover overlay. */
+.overlay-demo {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    max-width: 100%;
+    background: #93c5fd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.centered-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    margin: 0;
+    color: #111827;
+    font-weight: bold;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Task 5 answer: fixed positioning removes the link from normal flow, so it does not reserve its former space. */
+.back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 200;
+    padding: 10px 15px;
+    border-radius: 25px;
+    color: white;
+    background: #173b70;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top:hover {
+    background: #315d96;
+}
+
+.long-paragraph {
+    min-height: 95px;
+    margin: 16px 0;
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+/* Task 6 answer: sticky needs a threshold such as top:0 and stays within its scrolling container. */
+.sticky-inside {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 12px;
+    color: white;
+    background: #0f766e;
+}
+
+/* Task 6 experiment: overflow:hidden on an ancestor can create the nearest scrolling container.
+   If that ancestor does not scroll, sticky may not stick to the viewport as expected.
+   Remove overflow:hidden to restore the expected page-level sticky behavior. */
+.overflow-parent {
+    max-height: 190px;
+    overflow: hidden;
+    padding: 10px;
+    border: 2px dashed #0f766e;
+    background: #ecfdf5;
+}
+
+.overflow-parent p {
+    min-height: 70px;
+}
+
+/* Task 7: overlapping positioned boxes. */
+.stack-area {
+    position: relative;
+    height: 230px;
+    margin: 15px 0;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+}
+
+.stack-box {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 115px;
+    border: 2px solid white;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+.stack-one {
+    top: 20px;
+    left: 25px;
+    z-index: 1;
+    background: #2563eb;
+}
+
+.stack-two {
+    top: 55px;
+    left: 95px;
+    z-index: 2;
+    background: #16a34a;
+}
+
+.stack-three {
+    top: 90px;
+    left: 165px;
+    z-index: 3;
+    background: #dc2626;
+}
+
+/* Task 7 answer: z-index:99 is ignored here because position is static. */
+.static-z-demo {
+    position: relative;
+    min-height: 105px;
+    margin-top: 20px;
+}
+
+.static-z,
+.relative-z {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 18px;
+    border-radius: 7px;
+    color: white;
+}
+
+.static-z {
+    position: static;
+    z-index: 99;
+    display: inline-block;
+    background: #64748b;
+}
+
+/* Task 7 fix: adding position:relative allows z-index to work. */
+.relative-z {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-left: -5px;
+    background: #7c3aed;
+}
+
+/* Task 8: anchor navigation and target spacing. */
+.section-nav {
+    margin: 15px 0;
+}
+
+.section-nav a {
+    padding: 7px 12px;
+    color: white;
+    background: #3976c5;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Task 8 answer: scroll-margin-top prevents target headings from hiding under the sticky header. */
+section[id],
+article[id] {
+    scroll-margin-top: 4.5rem;
+}
+
+.anchor-part {
+    min-height: 110px;
+    margin: 12px 0;
+    padding: 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+/* Task 9: corrected debug challenge.
+   Mistake 1: .header had no top value, so sticky had no sticking threshold. Fixed with top:0.
+   Mistake 2: badge top:10 had no unit. Fixed with top:10px.
+   Mistake 3: .card missed a semicolon after position:relative. Added the semicolon.
+   Mistake 4: transform used translate(-50% -50%) without a comma. Fixed with translate(-50%, -50%).
+   Mistake 5: z-index:high is invalid because z-index needs an integer or auto. Fixed with z-index:1000.
+   Mistake 6: position:center is invalid. Fixed with position:relative.
+   Mistake 7: display:inline_block is invalid. Fixed with display:inline-block. */
+
+.debug-header {
+    position: sticky;
+    top: 0; /* Mistake 1 fixed: sticky needs a top offset to stick. */
+    z-index: 10;
+    padding: 8px;
+    color: white;
+    background: #334155;
+}
+
+.debug-card {
+    position: relative; /* Mistake 3 fixed: semicolon terminates the declaration. */
+    overflow: hidden;
+    margin: 15px 0;
+    padding: 25px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.debug-badge {
+    position: absolute;
+    top: 10px; /* Mistake 2 fixed: length values need a unit such as px. */
+    right: 10px;
+    padding: 4px 9px;
+    color: white;
+    background: #dc2626;
+    border-radius: 15px;
+}
+
+.debug-modal {
+    position: fixed; /* Mistake 6 fixed: position:center is invalid; fixed is a valid position value. */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Mistake 4 fixed: translate needs comma-separated x and y values. */
+    z-index: 1000; /* Mistake 5 fixed: z-index must be an integer or auto, not "high". */
+    width: fit-content;
+    max-width: calc(100% - 30px);
+    padding: 12px;
+    border: 1px solid #64748b;
+    background: #e2e8f0;
+}
+
+/* Mistake 7 fixed: inline_block is invalid; use inline-block. */
+.debug-box {
+    position: relative;
+    display: inline-block;
+    padding: 12px;
+    border-radius: 6px;
+    color: white;
+    background: #0f766e;
+}
+
+@media (max-width: 650px) {
+    .site-header nav {
+        gap: 3px;
+    }
+
+    .site-header a {
+        font-size: 0.85rem;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    .stack-box {
+        width: 115px;
+        height: 95px;
+    }
+
+    .stack-two {
+        left: 70px;
+    }
+
+    .stack-three {
+        left: 115px;
+    }
+}
