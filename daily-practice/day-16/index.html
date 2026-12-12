@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 16 practice tasks for Flexbox, CSS Grid, and responsive design.">
+  <title>Day 16 | Flexbox, Grid & Responsive Design</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Tech Fellows · Daily Practice</p>
+      <h1>Day 16: Flexbox, Grid & Responsive Design</h1>
+      <p>Hands-on exercises for flexible layouts, responsive grids, and CSS transitions.</p>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section class="task" id="task-1">
+      <h2>Task 1: Flex-grow</h2>
+      <p>Each box starts with a 200px basis inside a 900px container.</p>
+      <h3>All boxes: flex-grow: 1</h3>
+      <div class="grow-container grow-equal"><div>Box 1</div><div>Box 2</div><div>Box 3</div></div>
+      <p class="note">Expected widths: 300px, 300px, 300px. Each box receives 100px of the free space.</p>
+      <h3>Grow values: 1, 2, 1</h3>
+      <div class="grow-container grow-weighted"><div>Box 1</div><div>Box 2</div><div>Box 3</div></div>
+      <p class="note">Expected widths: 275px, 350px, 275px. The middle box receives twice as much free space.</p>
+      <h3>One fixed box, two growing boxes</h3>
+      <div class="grow-container grow-fixed"><div>Box 1</div><div>Fixed 200px</div><div>Box 3</div></div>
+      <p class="note">Expected widths: 350px, 200px, 350px. The middle box does not grow.</p>
+    </section>
+
+    <section class="task" id="task-2">
+      <h2>Task 2: Flex-wrap cards</h2>
+      <p>Resize the browser. Cards wrap when there is not enough horizontal space.</p>
+      <div class="flex-cards">
+        <article class="card">Card 1</article><article class="card">Card 2</article>
+        <article class="card">Card 3</article><article class="card">Card 4</article>
+        <article class="card">Card 5</article><article class="card">Card 6</article>
+        <article class="card">Card 7</article><article class="card">Card 8</article>
+      </div>
+      <p class="note">With flex-wrap: wrap, cards move onto new rows. Remove flex-wrap and the cards try to stay on one row, becoming narrower or overflowing.</p>
+    </section>
+
+    <section class="task" id="task-3">
+      <h2>Task 3: Sticky footer layout</h2>
+      <p>The page uses a column flex layout and the main content grows to fill available height.</p>
+      <div class="sticky-demo">
+        <header>Demo header</header><main>Main content uses flex: 1</main><footer>Demo footer stays at the bottom</footer>
+      </div>
+      <p class="note">Remove flex: 1 from the demo main element and the footer will sit directly after the short content instead of being pushed down.</p>
+    </section>
+
+    <section class="task" id="task-4">
+      <h2>Task 4: Grid basics</h2>
+      <h3>Three equal columns: repeat(3, 1fr)</h3>
+      <div class="grid-basic grid-three"> <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div> </div>
+      <h3>Unequal columns: 1fr 2fr 1fr</h3>
+      <div class="grid-basic grid-unequal"> <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div> </div>
+      <h3>Fixed first column: 250px 1fr</h3>
+      <div class="grid-basic grid-fixed"> <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div> </div>
+      <p class="note">1fr shares available space equally. 2fr gets twice the flexible space of 1fr. A 250px track stays fixed while the 1fr track uses remaining space.</p>
+    </section>
+
+    <section class="task" id="task-5">
+      <h2>Task 5: Auto-fit and auto-fill gallery</h2>
+      <h3>Auto-fit</h3>
+      <div class="gallery auto-fit"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div></div>
+      <h3>Auto-fill comparison</h3>
+      <div class="gallery auto-fill"><div>1</div><div>2</div><div>3</div></div>
+      <p class="note">Both create as many columns as fit. auto-fit collapses unused tracks so existing items can expand; auto-fill keeps the empty tracks reserved.</p>
+    </section>
+
+    <section class="task" id="task-6">
+      <h2>Task 6: Grid template areas</h2>
+      <p>On narrow screens the layout is one column. At 768px and wider, the sidebar moves beside the main content.</p>
+      <div class="area-layout">
+        <header>Header</header><aside>Sidebar</aside><main>Main content</main><footer>Footer</footer>
+      </div>
+    </section>
+
+    <section class="task" id="task-7">
+      <h2>Task 7: Grid item spanning</h2>
+      <div class="span-grid">
+        <div class="span-two-cols">Box 1: spans 2 columns</div>
+        <div class="span-two-rows">Box 2: spans 2 rows</div>
+        <div>Box 3</div><div>Box 4</div><div>Box 5</div><div>Box 6</div>
+        <div class="span-full">Box 7: full width (grid-column: 1 / -1)</div>
+        <div>Box 8</div><div>Box 9</div><div>Box 10</div>
+      </div>
+    </section>
+
+    <section class="task" id="task-8">
+      <h2>Task 8: Responsive basics</h2>
+      <h3 class="responsive-heading">A heading that scales with the screen</h3>
+      <p class="responsive-copy">The heading uses clamp(), and the image never becomes wider than its container.</p>
+      <img class="responsive-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Laptop and workspace on a desk">
+      <p class="note">Test this page at 375px, 768px, and 1280px using Chrome DevTools device toolbar.</p>
+    </section>
+
+    <section class="task" id="task-9">
+      <h2>Task 9: CSS transitions</h2>
+      <p>Hover over the button and card to see the transitions.</p>
+      <button class="demo-button" type="button">Hover over me</button>
+      <article class="transition-card">Hover over this card to lift it.</article>
+      <p class="note">Transitions use 0.2s. The prefers-reduced-motion media query disables transitions for users who request reduced motion.</p>
+    </section>
+
+    <section class="task" id="task-10">
+      <h2>Task 10: Debug challenge</h2>
+      <p>The broken CSS was corrected below. Resize the page to see the gallery change from one to two to three columns.</p>
+      <div class="debug-gallery">
+        <div class="debug-card">Debug 1</div><div class="debug-card">Debug 2</div><div class="debug-card">Debug 3</div>
+        <div class="debug-card">Debug 4</div><div class="debug-card">Debug 5</div><div class="debug-card">Debug 6</div>
+      </div>
+      <details class="debug-notes">
+        <summary>See the seven fixes</summary>
+        <ol>
+          <li>Added the missing semicolon after the gap declaration.</li>
+          <li>Changed minmax(250, 1fr) to minmax(250px, 1fr).</li>
+          <li>Added the missing semicolon after the padding declaration.</li>
+          <li>Changed flex-basis from 250 to 250px.</li>
+          <li>Added the missing px unit in the 768px media query.</li>
+          <li>Corrected the 1024px media query syntax to @media screen and (min-width: 1024px).</li>
+          <li>Added s to the transition duration and % to max-width.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container">Day 16 practice complete · Flexbox, Grid and Responsive Design</div></footer>
+</body>
+</html>
